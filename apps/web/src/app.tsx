@@ -918,7 +918,7 @@ const ValueSection: FC = () => (
     </table>
     <p class={metaClass}>
       Experiment of 2026-09-06 · 10 runs per cell · claude-haiku-4-5 · success, median tokens,
-      median duration, median lines of code written. Not yet part of the weekly schedule.
+      median duration, median lines of code written. Not yet part of the full matrix.
     </p>
   </section>
 )

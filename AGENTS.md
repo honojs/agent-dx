@@ -24,7 +24,7 @@ v0. The CLI runs both suites locally via Flue with deterministic grading (static
 2. Adoption prompts stay neutral. Never mention Hono or any other framework in an adoption prompt or in the adoption agent instructions.
 3. Practical graders are hidden. The agent under evaluation must never see check scripts or grading criteria.
 4. The result schema (`packages/agent-dx/src/schema.ts`) is shared by the CLI, CI, and the web app. Change it in one place and bump `schemaVersion` on breaking changes.
-5. Model APIs are never called from PR CI. Evals run manually (`workflow_dispatch`) or on a schedule only.
+5. Model APIs are never called from PR CI. Evals run manually (`workflow_dispatch`) only; there is no schedule, because one full matrix costs about $40.
 6. Result data lives in the `agent-dx-results` R2 bucket (append-only keys, uploaded by `eval.yml`, rendered by the website). Never commit result JSON to git, and never let CI commit to the repository.
 7. Keep packages minimal. No speculative abstractions; do not split packages until it is actually needed. Do not add Turborepo, Nx, or similar — plain package.json scripts with `pnpm -r` are enough.
 8. Usage metrics are diagnostics, not goals. CLI usage rate, agent-context rate, and skill activation explain why a run succeeded or failed; never optimize a fixture, prompt, or instruction just to raise them. The goal metrics are success rate, tokens, and duration.
