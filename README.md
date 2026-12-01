@@ -38,7 +38,7 @@ Agent DX answers one question: **when a coding agent works with Hono, how reliab
 
 The columns that matter are the same everywhere: **success rate** ("did the agent build what was asked?") is the goal; **tokens and duration** are the bill; **lines of code** is how much boilerplate the agent was made to write. Everything else — CLI usage rate, command mix, skill activation, error recovery, which framework was picked — is a **diagnostic** that explains a result and is never a target (architecture rule 8).
 
-We control four axes: **model** (a cheap high-run model as the weekly canary plus the model real agents default to), **harness** (Flue as a stand-in for lean agents, real Claude Code to check that deltas reproduce), **task shape** (build and change tasks discriminate; debugging tasks with a stated symptom are solved by reading and only serve to observe diagnosis behavior), and **how the spec is delivered** (prose vs executable — the variable that moves success the most).
+We control four axes: **model** (a cheap high-run model as the canary plus the model real agents default to), **harness** (Flue as a stand-in for lean agents, real Claude Code to check that deltas reproduce), **task shape** (build and change tasks discriminate; debugging tasks with a stated symptom are solved by reading and only serve to observe diagnosis behavior), and **how the spec is delivered** (prose vs executable — the variable that moves success the most).
 
 We deliberately do not measure usage as a goal, debugging-with-symptom success (any capable model reads its way to 100%), or trivial tasks (everything scores 100%). A task earns its place only by experiment (architecture rule 9).
 
@@ -130,7 +130,7 @@ To run a Hono CLI experiment in one command — the same task without and with t
 pnpm dlx @hono/agent-dx --target cli --candidate @hono/cli@next --suite practical --task fix-404
 ```
 
-Experiment conditions can also be composed per run, e.g. for a full onboarding matrix: `--hono-cli <spec>` installs the CLI into the fixture, `--onboarding none` leaves the AGENTS.md policy line out, and `--skill <dir>` injects a skill as `.agents/skills/<name>/` — the workspace-skill path real agent harnesses discover. The weekly matrix measures every task as `baseline` vs `cli + skill` (devDependency + policy line + skill).
+Experiment conditions can also be composed per run, e.g. for a full onboarding matrix: `--hono-cli <spec>` installs the CLI into the fixture, `--onboarding none` leaves the AGENTS.md policy line out, and `--skill <dir>` injects a skill as `.agents/skills/<name>/` — the workspace-skill path real agent harnesses discover. The full matrix measures every task as `baseline` vs `cli + skill` (devDependency + policy line + skill).
 
 To compare two arbitrary runs manually:
 
@@ -179,7 +179,7 @@ See [AGENTS.md](./AGENTS.md) for development conventions and the pull request wo
 ## CI
 
 - `ci.yml` runs format check, lint, typecheck, tests, and builds on every push and pull request. No model APIs are called.
-- `eval.yml` runs real agent evals — never triggered by pull requests. The weekly schedule runs the full matrix (adoption on every runtime × scenario for two models, and every practical task with and without the Hono CLI + skill), uploads the reports to the `agent-dx-results` R2 bucket, then re-renders and deploys the site. `workflow_dispatch` runs a single condition, or the whole matrix with the `matrix` input.
+- `eval.yml` runs real agent evals — never triggered by pull requests. With the `matrix` input, `workflow_dispatch` runs the full matrix (adoption on every runtime × scenario for two models, and every practical task with and without the Hono CLI + skill), uploads the reports to the `agent-dx-results` R2 bucket, then re-renders and deploys the site. Without it, it runs a single condition. There is no schedule.
 - `site.yml` re-renders and deploys the site from the reports already in R2, without running any evals.
 
 ## Author
